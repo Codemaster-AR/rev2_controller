@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arduino Command Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .command-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .btn-cmd {
+            transition: transform 0.1s active, background 0.2s;
+        }
+        .btn-cmd:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <div class="max-w-md w-full command-card rounded-3xl p-8 shadow-2xl">
+        <h1 class="text-3xl font-bold text-center mb-2 bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
+            IoT Controller
+        </h1>
+        <p class="text-slate-400 text-center text-sm mb-8">Select a command for the MKR Carrier</p>
+
+        <!-- Command Buttons Grid -->
+        <div class="grid grid-cols-2 gap-4 mb-10">
+            <button onclick="setCommand('RED')" class="btn-cmd bg-red-600 hover:bg-red-500 py-4 rounded-2xl font-bold shadow-lg shadow-red-900/20">
+                🔴 RED
+            </button>
+            <button onclick="setCommand('BLUE')" class="btn-cmd bg-blue-600 hover:bg-blue-500 py-4 rounded-2xl font-bold shadow-lg shadow-blue-900/20">
+                🔵 BLUE
+            </button>
+            <button onclick="setCommand('ALARM')" class="btn-cmd bg-orange-600 hover:bg-orange-500 py-4 rounded-2xl font-bold shadow-lg shadow-orange-900/20">
+                ⚠️ ALARM
+            </button>
+            <button onclick="setCommand('CLEAR')" class="btn-cmd bg-slate-600 hover:bg-slate-500 py-4 rounded-2xl font-bold shadow-lg shadow-slate-900/20">
+                🧹 CLEAR
+            </button>
+        </div>
+
+        <!-- Status Area -->
+        <div class="border-t border-slate-700 pt-6">
+            <div class="flex flex-col items-center">
+                <span class="text-slate-500 uppercase tracking-widest text-xs font-semibold mb-2">Current Command</span>
+                <div id="commandDisplay" class="text-2xl font-mono text-cyan-400 bg-slate-900/50 px-6 py-3 rounded-xl border border-cyan-900/30">
+                    NONE
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-8 text-center">
+            <button onclick="resetAll()" class="text-xs text-slate-500 hover:text-slate-300 underline underline-offset-4">
+                Reset Controller
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function setCommand(cmd) {
+            const display = document.getElementById('commandDisplay');
+            display.innerText = cmd;
+            
+            // Visual feedback
+            display.classList.add('animate-pulse');
+            setTimeout(() => {
+                display.classList.remove('animate-pulse');
+            }, 500);
+
+            // Log for the user
+            console.log("Variable set to:", cmd);
+
+            /* NOTE FOR FUTURE:
+               To make the Arduino actually read this, we would use 
+               a database (like Firestore) or a server-side script 
+               to save this variable to your version.txt file.
+            */
+        }
+
+        function resetAll() {
+            document.getElementById('commandDisplay').innerText = "NONE";
+        }
+    </script>
+</body>
+</html>
